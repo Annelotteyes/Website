@@ -2,140 +2,498 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mijn Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>DJ-A25 | DJ & Photography</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+:root {
+    --bg: #090909;
+    --panel: #121212;
+    --gold: #c6a76a;
+    --white: #f5f3ef;
+    --muted: #99958e;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #090914;
-            color: white;
-            min-height: 100vh;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        header {
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #25253a;
-        }
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
 
-        .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #a78bfa;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        nav a {
-            color: #ccc;
-            text-decoration: none;
-            margin-left: 25px;
-            transition: 0.3s;
-        }
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(9,9,9,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #252525;
+}
 
-        nav a:hover {
-            color: #a78bfa;
-        }
+.nav {
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
-        main {
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-            background:
-                radial-gradient(ellipse at 50% 40%, #292052 0%, #090914 65%);
-        }
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
 
-        .tag {
-            color: #a78bfa;
-            border: 1px solid #7152b8;
-            padding: 9px 18px;
-            border-radius: 30px;
-            margin-bottom: 25px;
-        }
+.logo span {
+    color: var(--gold);
+}
 
-        h1 {
-            font-size: clamp(42px, 8vw, 80px);
-            margin-bottom: 20px;
-        }
+nav {
+    display: flex;
+    gap: 30px;
+}
 
-        h1 span {
-            background: linear-gradient(90deg, #a78bfa, #60a5fa);
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
+nav a {
+    color: #ccc;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
 
-        p {
-            color: #aaa;
-            font-size: 18px;
-            max-width: 550px;
-            line-height: 1.7;
-            margin-bottom: 30px;
-        }
+nav a:hover {
+    color: var(--gold);
+}
 
-        .button {
-            display: inline-block;
-            padding: 15px 30px;
-            background: linear-gradient(90deg, #805ad5, #4776e6);
-            color: white;
-            text-decoration: none;
-            border-radius: 12px;
-            transition: 0.3s;
-        }
+.menu-btn {
+    display: none;
+    color: white;
+    background: none;
+    border: 0;
+    font-size: 25px;
+    cursor: pointer;
+}
 
-        .button:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 30px #805ad555;
-        }
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 150px 20px 100px;
+    background:
+        radial-gradient(ellipse at center, #292319 0%, #11100e 38%, #090909 75%);
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #666;
-            border-top: 1px solid #25253a;
-        }
-    </style>
+.hero-content {
+    max-width: 850px;
+    animation: appear 1.2s ease;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 12vw, 125px);
+    line-height: 1;
+    letter-spacing: 7px;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 32px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: var(--gold);
+    color: #090909;
+}
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 110px 30px;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: clamp(35px, 5vw, 55px);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.description {
+    color: var(--muted);
+    max-width: 650px;
+    margin-bottom: 45px;
+}
+
+.divider {
+    height: 1px;
+    background: #292929;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.card-image {
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #302a20, #101010);
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+.card-image.photo {
+    background: linear-gradient(135deg, #222b30, #101010);
+}
+
+.card-content {
+    padding: 30px;
+}
+
+.card h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.text-link {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    min-height: 240px;
+    background: linear-gradient(135deg, #302b22, #151515);
+    border: 1px solid #292929;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 11px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.gallery-item:nth-child(even) {
+    background: linear-gradient(135deg, #242b30, #111);
+}
+
+.gallery-item:hover {
+    border-color: var(--gold);
+    transform: scale(1.02);
+}
+
+.about {
+    background: #111;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #252525;
+}
+
+.about-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 100px 30px;
+}
+
+.about p {
+    color: var(--muted);
+    max-width: 700px;
+    font-size: 16px;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact .description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+footer {
+    padding: 35px 20px;
+    border-top: 1px solid #252525;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 700px) {
+    .nav {
+        padding: 18px 20px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #101010;
+        padding: 25px;
+        flex-direction: column;
+        gap: 20px;
+        border-bottom: 1px solid #333;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-item {
+        min-height: 170px;
+    }
+
+    .section {
+        padding: 75px 20px;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">MY WEBSITE.</div>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">Over mij</a>
+<header>
+    <div class="nav">
+        <a href="#home" class="logo">DJ<span>-A25</span></a>
+
+        <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu openen">☰</button>
+
+        <nav id="navigation">
+            <a href="#home" onclick="closeMenu()">HOME</a>
+            <a href="#dj" onclick="closeMenu()">DJ</a>
+            <a href="#fotografie" onclick="closeMenu()">FOTOGRAFIE</a>
+            <a href="#over" onclick="closeMenu()">OVER MIJ</a>
+            <a href="#contact" onclick="closeMenu()">CONTACT</a>
         </nav>
-    </header>
+    </div>
+</header>
 
-    <main id="home">
-        <div class="tag">✦ Welkom op mijn website</div>
+<main>
 
-        <h1>Discover <span>Something New.</span></h1>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="eyebrow">MUSIC • PHOTOGRAPHY • CREATIVITY</div>
+
+        <h1>DJ<span>-A25</span></h1>
+
+        <p>BEHIND THE DECKS. BEHIND THE CAMERA.</p>
+
+        <a href="#dj" class="button">ONTDEK MIJN WERK</a>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="dj">
+    <div class="section-label">01 / MUSIC</div>
+    <h2 class="section-title">DJ & Music</h2>
+
+    <p class="description">
+        Muziek, energie en creativiteit.
+        Ontdek mijn wereld achter de draaitafels.
+    </p>
+
+    <div class="cards">
+        <article class="card">
+            <div class="card-image">DJ-A25 / LIVE</div>
+            <div class="card-content">
+                <h3>DJ Sets</h3>
+                <p>Mijn muziek, mixes en DJ-sets.</p>
+                <a class="text-link" href="#contact">MEER INFORMATIE →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-image">MUSIC / PROJECTS</div>
+            <div class="card-content">
+                <h3>Music Projects</h3>
+                <p>Een overzicht van mijn muzikale projecten.</p>
+                <a class="text-link" href="#contact">MEER INFORMATIE →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="fotografie">
+    <div class="section-label">02 / PHOTOGRAPHY</div>
+    <h2 class="section-title">Photography</h2>
+
+    <p class="description">
+        Momenten vastleggen, verhalen vertellen
+        en details ontdekken door mijn camera.
+    </p>
+
+    <div class="gallery">
+        <div class="gallery-item">FOTO 01</div>
+        <div class="gallery-item">FOTO 02</div>
+        <div class="gallery-item">FOTO 03</div>
+        <div class="gallery-item">FOTO 04</div>
+        <div class="gallery-item">FOTO 05</div>
+        <div class="gallery-item">FOTO 06</div>
+    </div>
+</section>
+
+<section class="about" id="over">
+    <div class="about-inner">
+        <div class="section-label">03 / ABOUT</div>
+        <h2 class="section-title">Over DJ-A25</h2>
 
         <p>
-            Welkom op mijn eigen website.
-            Een plek waar creativiteit, ideeën
-            en inspiratie samenkomen.
+            Welkom op mijn portfolio.
+            Ik ben actief in twee creatieve werelden:
+            DJ'en en fotografie.
+            Op deze website vind je mijn muziek,
+            projecten en fotografisch werk.
+            Twee verschillende disciplines,
+            verbonden door creativiteit.
         </p>
+    </div>
+</section>
 
-        <a href="#about" class="button">Ontdek meer →</a>
-    </main>
+<section class="section contact" id="contact">
+    <div class="section-label">04 / GET IN TOUCH</div>
+    <h2 class="section-title">Let's connect.</h2>
 
-    <footer id="about">
-        © 2026 Mijn Website. Gemaakt met creativiteit.
-    </footer>
+    <p class="description">
+        Interesse in een samenwerking,
+        een DJ-optreden of mijn fotografie?
+        Neem contact op.
+    </p>
+
+    <!-- Vervang dit e-mailadres door je eigen e-mailadres -->
+    <a class="button" href="mailto:jouwemail@example.com">
+        CONTACT OPNEMEN
+    </a>
+</section>
+
+</main>
+
+<footer>
+    © 2026 <span>DJ-A25</span> — MUSIC & PHOTOGRAPHY
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("open");
+}
+
+function closeMenu() {
+    document.getElementById("navigation").classList.remove("open");
+}
+</script>
 
 </body>
 </html>
